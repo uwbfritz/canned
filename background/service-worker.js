@@ -16,7 +16,7 @@ async function handleInsert(body) {
 
   // Try sending to existing content script first
   try {
-    await chrome.tabs.sendMessage(tab.id, { action: 'insert-message', body });
+    await chrome.tabs.sendMessage(tab.id, { action: 'activate-targeting', body });
     return;
   } catch (_) {
     // Content script not ready — inject it
@@ -35,7 +35,7 @@ async function handleInsert(body) {
     });
     // Small delay for content script to initialize
     await new Promise((r) => setTimeout(r, 300));
-    await chrome.tabs.sendMessage(tab.id, { action: 'insert-message', body });
+    await chrome.tabs.sendMessage(tab.id, { action: 'activate-targeting', body });
   } catch (err) {
     console.warn('[Canned] Cannot inject/insert into this tab:', err.message);
     throw err;

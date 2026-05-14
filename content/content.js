@@ -35,15 +35,16 @@
     }
   }, 500);
 
-  // Listen for messages from background service worker or side panel
+  // Listen for messages from background service worker
+  // 'toggle-panel' = toggle floating UI, 'activate-targeting' = enter insert mode
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg && msg.action === 'toggle-panel') {
       window.CannedPanel.toggle();
+      sendResponse({ ok: true });
     }
-    if (msg && msg.action === 'insert-message' && msg.body) {
+    if (msg && msg.action === 'activate-targeting' && msg.body) {
       window.CannedTargeting.activate(msg.body, shadow, () => {});
       sendResponse({ ok: true });
     }
-    return true;
   });
 })();
