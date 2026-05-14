@@ -309,15 +309,6 @@
       })
     );
 
-    // Duplicate
-    actions.appendChild(
-      makeBtn('Dup', '', async () => {
-        await window.CannedStorage.duplicateMessage(msg.id);
-        messages = await window.CannedStorage.loadMessages();
-        renderList();
-      })
-    );
-
     // Delete
     actions.appendChild(
       makeBtn('Del', 'danger', () => showConfirm(msg.id))
