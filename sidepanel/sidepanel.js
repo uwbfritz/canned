@@ -224,14 +224,11 @@
     });
     actions.appendChild(copyBtn);
 
-    // Insert (sends message to content script)
+    // Insert (routes through background worker to reach content script)
     actions.appendChild(
       makeBtn('Insert', '', async () => {
         try {
-          const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-          if (tab && tab.id) {
-            chrome.tabs.sendMessage(tab.id, { action: 'insert-message', body: msg.body });
-          }
+          await chrome.runtime.sendMessage({ action: 'insert-message', body: msg.body });
         } catch (err) {
           console.warn('[Canned] Could not send insert message:', err);
         }

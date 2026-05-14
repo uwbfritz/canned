@@ -8,7 +8,9 @@
     "storage",
     "activeTab",
     "clipboardWrite",
-    "sidePanel"
+    "sidePanel",
+    "scripting",
+    "tabs"
   ],
   "background": {
     "service_worker": "background/service-worker.js"
