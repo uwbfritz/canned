@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Response Messages</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sp-container" id="app">
+    <header class="sp-header">
+      <img src="../icons/icon48.png" alt="" class="sp-header-icon">
+      <h1 class="sp-header-title">IT Response Messages</h1>
+      <button class="sp-icon-btn" id="darkToggle" title="Toggle dark mode">🌙</button>
+    </header>
+
+    <div class="sp-toolbar">
+      <input type="text" class="sp-search" id="searchBox" placeholder="Search messages…">
+      <button class="sp-sort-btn" id="sortBtn" title="Toggle sort">↓ New</button>
+    </div>
+
+    <div class="sp-add-bar">
+      <button class="sp-add-btn" id="addBtn">+ Add Message</button>
+    </div>
+
+    <!-- Editor (hidden by default) -->
+    <div class="sp-editor" id="editor" hidden>
+      <div class="sp-editor-title" id="editorTitle">New Message</div>
+      <label>Title</label>
+      <input type="text" id="edTitle" placeholder="Message title">
+      <label>Body</label>
+      <textarea id="edBody" placeholder="Message body text"></textarea>
+      <label>Category (optional)</label>
+      <input type="text" id="edCategory" placeholder="e.g. Support, Sales">
+      <div class="sp-editor-buttons">
+        <button class="sp-btn cancel" id="edCancel">Cancel</button>
+        <button class="sp-btn save" id="edSave">Save</button>
+      </div>
+    </div>
+
+    <!-- Delete confirmation (hidden by default) -->
+    <div class="sp-confirm" id="confirmBar" hidden>
+      <span class="sp-confirm-text" id="confirmText">Delete this message?</span>
+      <button class="sp-confirm-btn no" id="confirmNo">No</button>
+      <button class="sp-confirm-btn yes" id="confirmYes">Yes</button>
+    </div>
+
+    <!-- Message list -->
+    <div class="sp-list" id="messageList"></div>
+  </div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/clipboard.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

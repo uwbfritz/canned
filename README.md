@@ -7,6 +7,7 @@ A lightweight Chrome/Chromium extension for creating, managing, and quickly inse
 ## Features
 
 - **Floating panel** — always-available UI on every page, draggable (when floating) and collapsible
+- **Chrome Side Panel** — native browser sidebar UI for managing messages; opens on extension icon click
 - **Dockable** — dock the panel to the right edge, left edge, bottom, or let it float freely
 - **Dark mode** — toggle between light and dark themes; preference is persisted
 - **CRUD** — create, edit, duplicate, and delete canned messages
@@ -92,7 +93,13 @@ canned/
 - [ ] Dark mode preference persists after page reload
 - [ ] Drag the panel (float mode) — new position persists after page reload
 - [ ] Collapse state persists after page reload
-- [ ] Click extension toolbar icon — toggles panel visibility
+- [ ] Click extension icon — Chrome side panel opens with full message management UI
+- [ ] Side panel: add, edit, delete, duplicate, search, sort all work
+- [ ] Side panel: Copy button copies to clipboard
+- [ ] Side panel: Insert button activates targeting mode on the page
+- [ ] Side panel: dark mode toggle syncs with floating panel preference
+- [ ] Side panel: storage changes sync live between side panel and floating panel
+- [ ] Click extension toolbar icon — toggles panel visibility (fallback)
 - [ ] Test on multiple sites (Gmail compose, GitHub issue, Google search, etc.)
 
 ## Storage Schema
@@ -124,7 +131,8 @@ canned/
 | ---------------- | ------------------------------------------------------- |
 | `storage`        | Persist messages and UI state locally                   |
 | `activeTab`      | Access the current tab for content script injection     |
-| `clipboardWrite` | Copy message text to clipboard                          |
+| `clipboardWrite` | Copy message text to clipboard                        |
+| `sidePanel`      | Show the extension in Chrome's native side panel      |
 
 No host permissions or remote data access required.
 

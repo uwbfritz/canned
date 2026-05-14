@@ -1,0 +1,477 @@
+/* ===== IT Response Messages — Side Panel Styles ===== */
+
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-input: #f9fafb;
+  --border: #e2e8f0;
+  --border-input: #d1d5db;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #9ca3af;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-light: #eef2ff;
+  --accent-border: #c7d2fe;
+  --accent-text: #6366f1;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --success: #10b981;
+  --card-hover-shadow: rgba(79, 70, 229, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ---------- Container ---------- */
+
+.sp-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+
+.sp-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--accent);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.sp-header-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+.sp-header-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-icon-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.sp-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Toolbar ---------- */
+
+.sp-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px 6px;
+  flex-shrink: 0;
+}
+
+.sp-search {
+  flex: 1;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  outline: none;
+  background: var(--bg-input);
+  color: var(--text);
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+
+.sp-search:focus {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.sp-search::placeholder {
+  color: var(--text-muted);
+}
+
+.sp-sort-btn {
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.sp-sort-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Add button ---------- */
+
+.sp-add-bar {
+  padding: 4px 12px 8px;
+  flex-shrink: 0;
+}
+
+.sp-add-btn {
+  width: 100%;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  border: 2px dashed var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-light);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+
+.sp-add-btn:hover {
+  background: #e0e7ff;
+  border-color: #818cf8;
+}
+
+/* ---------- Message list ---------- */
+
+.sp-list {
+  overflow-y: auto;
+  padding: 4px 10px 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.sp-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sp-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.sp-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 32px 12px;
+}
+
+/* ---------- Message card ---------- */
+
+.sp-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sp-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 1px 4px var(--card-hover-shadow);
+}
+
+.sp-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.sp-card-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.sp-card-category {
+  font-size: 11px;
+  color: var(--accent-text);
+  background: var(--accent-light);
+  padding: 1px 7px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sp-card-body {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 60px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.sp-card-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sp-card-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--border-input);
+  border-radius: 5px;
+  background: var(--bg);
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  font-family: inherit;
+}
+
+.sp-card-btn:hover {
+  background: var(--accent-light);
+  border-color: #818cf8;
+  color: var(--accent-hover);
+}
+
+.sp-card-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.sp-card-btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.sp-card-btn.danger:hover {
+  background: var(--danger-bg);
+  border-color: #f87171;
+  color: var(--danger);
+}
+
+.sp-card-btn.copied {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+  pointer-events: none;
+}
+
+/* ---------- Editor ---------- */
+
+.sp-editor {
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sp-editor-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.sp-editor label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.sp-editor input,
+.sp-editor textarea {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 8px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+
+.sp-editor input:focus,
+.sp-editor textarea:focus {
+  border-color: var(--accent);
+}
+
+.sp-editor textarea {
+  min-height: 80px;
+}
+
+.sp-editor-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.sp-btn {
+  padding: 7px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.sp-btn.save {
+  background: var(--accent);
+  color: #fff;
+}
+
+.sp-btn.save:hover {
+  background: var(--accent-hover);
+}
+
+.sp-btn.cancel {
+  background: var(--border);
+  color: var(--text-secondary);
+}
+
+.sp-btn.cancel:hover {
+  background: #cbd5e1;
+}
+
+/* ---------- Delete confirmation ---------- */
+
+.sp-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--danger-bg);
+  border-top: 1px solid var(--danger-border);
+  border-bottom: 1px solid var(--danger-border);
+  flex-shrink: 0;
+}
+
+.sp-confirm-text {
+  flex: 1;
+  font-size: 12px;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.sp-confirm-btn {
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sp-confirm-btn.yes {
+  background: var(--danger);
+  color: #fff;
+}
+
+.sp-confirm-btn.yes:hover {
+  background: #b91c1c;
+}
+
+.sp-confirm-btn.no {
+  background: var(--border);
+  color: var(--text-secondary);
+}
+
+.sp-confirm-btn.no:hover {
+  background: #cbd5e1;
+}
+
+/* ========== DARK MODE ========== */
+
+body.dark {
+  --bg: #1e1e2e;
+  --bg-secondary: #313244;
+  --bg-input: #313244;
+  --border: #45475a;
+  --border-input: #45475a;
+  --text: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-muted: #6c7086;
+  --accent: #89b4fa;
+  --accent-hover: #74c7ec;
+  --accent-light: #45475a;
+  --accent-border: #585b70;
+  --accent-text: #89b4fa;
+  --danger: #f38ba8;
+  --danger-bg: #45475a;
+  --danger-border: #f38ba8;
+  --success: #a6e3a1;
+  --card-hover-shadow: rgba(137, 180, 250, 0.1);
+}
+
+body.dark .sp-header {
+  background: #313244;
+}
+
+body.dark .sp-card-btn {
+  color: #bac2de;
+}
+
+body.dark .sp-card-btn.primary {
+  color: #1e1e2e;
+}
+
+body.dark .sp-card-btn.copied {
+  color: #1e1e2e;
+}
+
+body.dark .sp-btn.save {
+  color: #1e1e2e;
+}
+
+body.dark .sp-confirm-btn.yes {
+  color: #1e1e2e;
+}
+
+body.dark .sp-list::-webkit-scrollbar-thumb {
+  background: #585b70;
+}

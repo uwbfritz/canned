@@ -35,10 +35,13 @@
     }
   }, 500);
 
-  // Listen for toggle message from background service worker
+  // Listen for messages from background service worker or side panel
   chrome.runtime.onMessage.addListener((msg) => {
     if (msg && msg.action === 'toggle-panel') {
       window.CannedPanel.toggle();
+    }
+    if (msg && msg.action === 'insert-message' && msg.body) {
+      window.CannedTargeting.activate(msg.body, shadow, () => {});
     }
   });
 })();

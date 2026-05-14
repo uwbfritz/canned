@@ -1,9 +1,13 @@
+// Open the side panel when the extension action icon is clicked
+chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+
+// Fallback: also listen for action click to toggle content script panel
+// (only fires if openPanelOnActionClick is not supported)
 chrome.action.onClicked.addListener(async (tab) => {
   if (!tab.id) return;
   try {
     await chrome.tabs.sendMessage(tab.id, { action: 'toggle-panel' });
   } catch (_) {
-    // Content script may not be injected yet — inject it first
     try {
       await chrome.scripting.executeScript({
         target: { tabId: tab.id },
