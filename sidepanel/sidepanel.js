@@ -28,16 +28,21 @@
   const confirmNo = document.getElementById('confirmNo');
   const messageList = document.getElementById('messageList');
   const darkToggle = document.getElementById('darkToggle');
+  const floatingToggle = document.getElementById('floatingToggle');
   const exportBtn = document.getElementById('exportBtn');
   const importBtn = document.getElementById('importBtn');
   const importFile = document.getElementById('importFile');
 
   // --- Init ---
+  let floatingEnabled = true;
+
   async function init() {
     messages = await window.CannedStorage.loadMessages();
     const uiState = await window.CannedStorage.loadUIState();
     darkMode = uiState.darkMode || false;
+    floatingEnabled = uiState.floatingEnabled !== false;
     applyDarkMode();
+    applyFloatingToggle();
     renderList();
   }
 
@@ -53,6 +58,21 @@
     applyDarkMode();
     const uiState = await window.CannedStorage.loadUIState();
     uiState.darkMode = darkMode;
+    await window.CannedStorage.saveUIState(uiState);
+  });
+
+  // --- Floating panel toggle ---
+  function applyFloatingToggle() {
+    floatingToggle.textContent = floatingEnabled ? '💬' : '🚫';
+    floatingToggle.title = floatingEnabled ? 'Hide floating panel on pages' : 'Show floating panel on pages';
+    floatingToggle.style.opacity = floatingEnabled ? '1' : '0.5';
+  }
+
+  floatingToggle.addEventListener('click', async () => {
+    floatingEnabled = !floatingEnabled;
+    applyFloatingToggle();
+    const uiState = await window.CannedStorage.loadUIState();
+    uiState.floatingEnabled = floatingEnabled;
     await window.CannedStorage.saveUIState(uiState);
   });
 
@@ -322,10 +342,15 @@
       renderList();
     }
     if (changes.uiState && changes.uiState.newValue) {
-      const newDark = changes.uiState.newValue.darkMode;
-      if (newDark !== undefined && newDark !== darkMode) {
-        darkMode = newDark;
+      const newState = changes.uiState.newValue;
+      if (newState.darkMode !== undefined && newState.darkMode !== darkMode) {
+        darkMode = newState.darkMode;
         applyDarkMode();
+      }
+      const newFloating = newState.floatingEnabled !== false;
+      if (newFloating !== floatingEnabled) {
+        floatingEnabled = newFloating;
+        applyFloatingToggle();
       }
     }
   });

@@ -4,7 +4,7 @@
   let shadowRoot = null;
   let panelEl = null;
   let messages = [];
-  let uiState = { collapsed: true, position: { x: -1, y: 100 }, dockPosition: 'right', darkMode: false };
+  let uiState = { collapsed: true, position: { x: -1, y: 100 }, dockPosition: 'right', darkMode: false, floatingEnabled: true };
   let searchQuery = '';
   let sortMode = 'recent'; // 'recent' | 'alpha'
   let editorMode = null; // null | 'add' | 'edit'
@@ -31,6 +31,13 @@
     // Remove old panel
     const old = shadowRoot.querySelector('.canned-panel');
     if (old) old.remove();
+
+    // If floating panel is disabled, clear sidebar margins and stop
+    if (uiState.floatingEnabled === false) {
+      applySidebarMargin('float'); // clears any sidebar margin
+      panelEl = null;
+      return;
+    }
 
     panelEl = document.createElement('div');
     const classes = ['canned-panel'];
@@ -653,5 +660,27 @@
     if (!uiState.collapsed) toggleCollapse();
   }
 
-  window.CannedPanel = { init, toggle, show, hide };
+  async function setFloatingEnabled(enabled) {
+    uiState.floatingEnabled = enabled;
+    await window.CannedStorage.saveUIState(uiState);
+    render();
+  }
+
+  function isFloatingEnabled() {
+    return uiState.floatingEnabled !== false;
+  }
+
+  // Listen for storage changes (e.g. floatingEnabled toggled from side panel)
+  chrome.storage.onChanged.addListener((changes) => {
+    if (changes.uiState && changes.uiState.newValue) {
+      const newState = changes.uiState.newValue;
+      const needsRerender =
+        newState.floatingEnabled !== uiState.floatingEnabled ||
+        newState.darkMode !== uiState.darkMode;
+      uiState = { ...uiState, ...newState };
+      if (needsRerender) render();
+    }
+  });
+
+  window.CannedPanel = { init, toggle, show, hide, setFloatingEnabled, isFloatingEnabled };
 })();
