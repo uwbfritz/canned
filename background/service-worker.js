@@ -1,6 +1,38 @@
 // Open the side panel when the extension action icon is clicked
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
 
+// --- Context menu: save selected text as a canned message ---
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.create({
+    id: 'save-as-canned',
+    title: 'Save as IT Response Message',
+    contexts: ['selection']
+  });
+});
+
+chrome.contextMenus.onClicked.addListener(async (info) => {
+  if (info.menuItemId !== 'save-as-canned' || !info.selectionText) return;
+
+  const text = info.selectionText;
+  const title = text.length > 60 ? text.slice(0, 57) + '…' : text;
+  const now = new Date().toISOString();
+  const id = crypto.randomUUID
+    ? crypto.randomUUID()
+    : 'msg-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+
+  const msg = { id, title, body: text, category: '', createdAt: now, updatedAt: now };
+
+  try {
+    const result = await chrome.storage.local.get('messages');
+    const messages = Array.isArray(result.messages) ? result.messages : [];
+    messages.unshift(msg);
+    await chrome.storage.local.set({ messages });
+  } catch (err) {
+    console.error('[Canned] Failed to save context menu message:', err);
+  }
+});
+
 // Handle messages from the side panel (e.g. insert-message)
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.action === 'insert-message' && msg.body) {

@@ -10,7 +10,8 @@
     "clipboardWrite",
     "sidePanel",
     "scripting",
-    "tabs"
+    "tabs",
+    "contextMenus"
   ],
   "background": {
     "service_worker": "background/service-worker.js"
