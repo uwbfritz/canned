@@ -52,7 +52,7 @@ canned/
 ## Usage
 
 - **Toggle panel**: Click the extension icon in the toolbar, or use the collapse/expand button on the panel header.
-- **Dock the panel**: Click the dock button (⊢/⊣/⊥/❏) in the header to cycle through: right → left → bottom → float.
+- **Dock the panel**: Click the dock button in the header to cycle through: right → left → bottom → sidebar right → sidebar left → float. Sidebar modes push the page content aside; dock modes overlay on top.
 - **Dark mode**: Click the 🌙/☀ button in the header to toggle dark mode.
 - **Add a message**: Expand the panel → click "+ Add Message" → fill in title, body, and optional category → click "Save".
 - **Edit a message**: Click "Edit" on a message card → modify fields → click "Save".
@@ -84,6 +84,8 @@ canned/
 - [ ] Dock right — panel snaps to right viewport edge, full height
 - [ ] Dock left — panel snaps to left viewport edge
 - [ ] Dock bottom — panel snaps to bottom, full width
+- [ ] Sidebar right — panel pushes page content left, sits in freed space
+- [ ] Sidebar left — panel pushes page content right, sits in freed space
 - [ ] Float mode — panel is freely draggable
 - [ ] Dock position persists after page reload
 - [ ] Dark mode toggle switches theme

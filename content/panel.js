@@ -53,6 +53,9 @@
       }
     }
 
+    // Manage page body margin for sidebar modes
+    applySidebarMargin(dock);
+
     panelEl.appendChild(renderHeader());
 
     if (!uiState.collapsed) {
@@ -118,8 +121,8 @@
     // Dock position cycle button
     const dockBtn = document.createElement('button');
     dockBtn.className = 'canned-collapse-btn';
-    const dockIcons = { right: '⊢', left: '⊣', bottom: '⊥', float: '❏' };
-    const dockLabels = { right: 'Dock right', left: 'Dock left', bottom: 'Dock bottom', float: 'Float' };
+    const dockIcons = { right: '⊢', left: '⊣', bottom: '⊥', 'sidebar-right': '◫', 'sidebar-left': '◧', float: '❏' };
+    const dockLabels = { right: 'Dock right', left: 'Dock left', bottom: 'Dock bottom', 'sidebar-right': 'Sidebar right', 'sidebar-left': 'Sidebar left', float: 'Float' };
     const dock2 = uiState.dockPosition || 'right';
     dockBtn.textContent = dockIcons[dock2] || '⊢';
     dockBtn.title = dockLabels[dock2] || 'Dock right';
@@ -148,11 +151,36 @@
   }
 
   async function cycleDock() {
-    const order = ['right', 'left', 'bottom', 'float'];
+    const order = ['right', 'left', 'bottom', 'sidebar-right', 'sidebar-left', 'float'];
     const idx = order.indexOf(uiState.dockPosition || 'right');
     uiState.dockPosition = order[(idx + 1) % order.length];
     await window.CannedStorage.saveUIState(uiState);
     render();
+  }
+
+  const SIDEBAR_WIDTH = '340px';
+  const SIDEBAR_MARGIN_ATTR = 'data-canned-sidebar';
+
+  function applySidebarMargin(dock) {
+    const body = document.body;
+    // Clear any previous sidebar margin
+    if (body.getAttribute(SIDEBAR_MARGIN_ATTR) === 'right') {
+      body.style.marginRight = '';
+    }
+    if (body.getAttribute(SIDEBAR_MARGIN_ATTR) === 'left') {
+      body.style.marginLeft = '';
+    }
+    body.removeAttribute(SIDEBAR_MARGIN_ATTR);
+
+    if (uiState.collapsed) return;
+
+    if (dock === 'sidebar-right') {
+      body.setAttribute(SIDEBAR_MARGIN_ATTR, 'right');
+      body.style.marginRight = SIDEBAR_WIDTH;
+    } else if (dock === 'sidebar-left') {
+      body.setAttribute(SIDEBAR_MARGIN_ATTR, 'left');
+      body.style.marginLeft = SIDEBAR_WIDTH;
+    }
   }
 
   // ---------- Toolbar ----------

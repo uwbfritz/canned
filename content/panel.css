@@ -527,6 +527,48 @@
   max-height: calc(50vh - 44px);
 }
 
+/* --- Sidebar Right (pushes page content) --- */
+.canned-panel.dock-sidebar-right {
+  right: 0;
+  top: 0;
+  left: auto;
+  bottom: auto;
+  height: 100vh;
+  max-height: 100vh;
+  width: 340px;
+  border-radius: 0;
+  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.12);
+}
+
+.canned-panel.dock-sidebar-right.collapsed {
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 10px 0 0 10px;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Sidebar Left (pushes page content) --- */
+.canned-panel.dock-sidebar-left {
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  height: 100vh;
+  max-height: 100vh;
+  width: 340px;
+  border-radius: 0;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.12);
+}
+
+.canned-panel.dock-sidebar-left.collapsed {
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0 10px 10px 0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
 /* ========== DARK MODE ========== */
 
 .canned-panel.dark {
