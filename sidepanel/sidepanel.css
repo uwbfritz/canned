@@ -165,6 +165,61 @@ body {
   border-color: #818cf8;
 }
 
+.sp-io-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sp-io-btn {
+  flex: 1;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  font-family: inherit;
+}
+
+.sp-io-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Toast ---------- */
+
+.sp-toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  animation: sp-toast-in 0.2s ease;
+  font-family: inherit;
+}
+
+body.dark .sp-toast {
+  background: #585b70;
+  color: #cdd6f4;
+}
+
+@keyframes sp-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
 /* ---------- Message list ---------- */
 
 .sp-list {

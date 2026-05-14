@@ -229,6 +229,55 @@
       render();
     });
     bar.appendChild(btn);
+
+    // Export / Import row
+    const ioRow = document.createElement('div');
+    ioRow.className = 'canned-io-row';
+
+    const exportBtn = document.createElement('button');
+    exportBtn.className = 'canned-io-btn';
+    exportBtn.textContent = '⬇ Export';
+    exportBtn.title = 'Export messages as JSON';
+    exportBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const msgs = await window.CannedStorage.loadMessages();
+      const json = window.CannedStorage.exportMessages(msgs);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'it-response-messages.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    ioRow.appendChild(exportBtn);
+
+    const importBtn = document.createElement('button');
+    importBtn.className = 'canned-io-btn';
+    importBtn.textContent = '⬆ Import';
+    importBtn.title = 'Import messages from JSON';
+    importBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json,application/json';
+      input.addEventListener('change', async () => {
+        const file = input.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          await window.CannedStorage.importMessages(text, 'merge');
+          messages = await window.CannedStorage.loadMessages();
+          render();
+        } catch (err) {
+          console.error('[Canned] Import failed:', err);
+        }
+      });
+      input.click();
+    });
+    ioRow.appendChild(importBtn);
+
+    bar.appendChild(ioRow);
     return bar;
   }
 

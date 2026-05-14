@@ -180,6 +180,44 @@
   border-color: #818cf8;
 }
 
+.canned-io-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.canned-io-btn {
+  flex: 1;
+  padding: 5px 0;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #6b7280;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  font-family: inherit;
+}
+
+.canned-io-btn:hover {
+  background: #eef2ff;
+  border-color: #4f46e5;
+  color: #4f46e5;
+}
+
+.canned-panel.dark .canned-io-btn {
+  background: #1e1e2e;
+  border-color: #45475a;
+  color: #a6adc8;
+}
+
+.canned-panel.dark .canned-io-btn:hover {
+  background: #45475a;
+  border-color: #89b4fa;
+  color: #89b4fa;
+}
+
 /* ---------- Message list ---------- */
 
 .canned-list {

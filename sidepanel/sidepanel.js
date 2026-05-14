@@ -28,6 +28,9 @@
   const confirmNo = document.getElementById('confirmNo');
   const messageList = document.getElementById('messageList');
   const darkToggle = document.getElementById('darkToggle');
+  const exportBtn = document.getElementById('exportBtn');
+  const importBtn = document.getElementById('importBtn');
+  const importFile = document.getElementById('importFile');
 
   // --- Init ---
   async function init() {
@@ -72,6 +75,48 @@
     editingId = null;
     showEditor();
   });
+
+  // --- Export / Import ---
+  exportBtn.addEventListener('click', async () => {
+    const msgs = await window.CannedStorage.loadMessages();
+    const json = window.CannedStorage.exportMessages(msgs);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'it-response-messages.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  importBtn.addEventListener('click', () => {
+    importFile.click();
+  });
+
+  importFile.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const count = await window.CannedStorage.importMessages(text, 'merge');
+      messages = await window.CannedStorage.loadMessages();
+      renderList();
+      showToast('Imported ' + count + ' message' + (count !== 1 ? 's' : ''));
+    } catch (err) {
+      showToast('Import failed: ' + err.message);
+    }
+    importFile.value = '';
+  });
+
+  function showToast(text) {
+    let toast = document.querySelector('.sp-toast');
+    if (toast) toast.remove();
+    toast = document.createElement('div');
+    toast.className = 'sp-toast';
+    toast.textContent = text;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+  }
 
   // --- Editor ---
   function showEditor() {

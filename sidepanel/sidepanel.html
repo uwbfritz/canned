@@ -22,6 +22,11 @@
 
     <div class="sp-add-bar">
       <button class="sp-add-btn" id="addBtn">+ Add Message</button>
+      <div class="sp-io-row">
+        <button class="sp-io-btn" id="exportBtn" title="Export messages as JSON">⬇ Export</button>
+        <button class="sp-io-btn" id="importBtn" title="Import messages from JSON">⬆ Import</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
     </div>
 
     <!-- Editor (hidden by default) -->
