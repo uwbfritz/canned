@@ -302,6 +302,10 @@ body {
   flex-shrink: 0;
 }
 
+.sp-editor[hidden] {
+  display: none;
+}
+
 .sp-editor-title {
   font-size: 13px;
   font-weight: 600;
@@ -388,6 +392,10 @@ body {
   border-top: 1px solid var(--danger-border);
   border-bottom: 1px solid var(--danger-border);
   flex-shrink: 0;
+}
+
+.sp-confirm[hidden] {
+  display: none;
 }
 
 .sp-confirm-text {
