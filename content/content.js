@@ -11,6 +11,12 @@
 
   const shadow = host.attachShadow({ mode: 'open' });
 
+  // Load Inter font from Google Fonts (works inside Shadow DOM via @import in page)
+  const fontLink = document.createElement('link');
+  fontLink.rel = 'stylesheet';
+  fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+  document.head.appendChild(fontLink);
+
   // Load scoped CSS
   const link = document.createElement('link');
   link.rel = 'stylesheet';
