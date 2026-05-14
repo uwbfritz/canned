@@ -4,7 +4,7 @@
   let shadowRoot = null;
   let panelEl = null;
   let messages = [];
-  let uiState = { collapsed: true, position: { x: -1, y: 100 } };
+  let uiState = { collapsed: true, position: { x: -1, y: 100 }, dockPosition: 'right', darkMode: false };
   let searchQuery = '';
   let sortMode = 'recent'; // 'recent' | 'alpha'
   let editorMode = null; // null | 'add' | 'edit'
@@ -33,17 +33,24 @@
     if (old) old.remove();
 
     panelEl = document.createElement('div');
-    panelEl.className = 'canned-panel' + (uiState.collapsed ? ' collapsed' : '');
+    const classes = ['canned-panel'];
+    if (uiState.collapsed) classes.push('collapsed');
+    if (uiState.darkMode) classes.push('dark');
+    const dock = uiState.dockPosition || 'right';
+    if (dock !== 'float') classes.push('dock-' + dock);
+    panelEl.className = classes.join(' ');
 
-    // Position
-    const x = uiState.position.x;
-    const y = uiState.position.y;
-    if (x < 0) {
-      panelEl.style.right = '16px';
-      panelEl.style.top = Math.max(0, y) + 'px';
-    } else {
-      panelEl.style.left = x + 'px';
-      panelEl.style.top = Math.max(0, y) + 'px';
+    // Position — only apply custom position when floating (undocked)
+    if (dock === 'float') {
+      const x = uiState.position.x;
+      const y = uiState.position.y;
+      if (x < 0) {
+        panelEl.style.right = '16px';
+        panelEl.style.top = Math.max(0, y) + 'px';
+      } else {
+        panelEl.style.left = x + 'px';
+        panelEl.style.top = Math.max(0, y) + 'px';
+      }
     }
 
     panelEl.appendChild(renderHeader());
@@ -84,7 +91,7 @@
 
     const title = document.createElement('span');
     title.className = 'canned-header-title';
-    title.textContent = 'Canned Messages';
+    title.textContent = 'IT Response Messages';
     header.appendChild(title);
 
     const collapseBtn = document.createElement('button');
@@ -97,6 +104,31 @@
     });
     header.appendChild(collapseBtn);
 
+    // Dark mode toggle
+    const darkBtn = document.createElement('button');
+    darkBtn.className = 'canned-collapse-btn';
+    darkBtn.textContent = uiState.darkMode ? '☀' : '🌙';
+    darkBtn.title = uiState.darkMode ? 'Light mode' : 'Dark mode';
+    darkBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDarkMode();
+    });
+    header.appendChild(darkBtn);
+
+    // Dock position cycle button
+    const dockBtn = document.createElement('button');
+    dockBtn.className = 'canned-collapse-btn';
+    const dockIcons = { right: '⊢', left: '⊣', bottom: '⊥', float: '❏' };
+    const dockLabels = { right: 'Dock right', left: 'Dock left', bottom: 'Dock bottom', float: 'Float' };
+    const dock2 = uiState.dockPosition || 'right';
+    dockBtn.textContent = dockIcons[dock2] || '⊢';
+    dockBtn.title = dockLabels[dock2] || 'Dock right';
+    dockBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cycleDock();
+    });
+    header.appendChild(dockBtn);
+
     return header;
   }
 
@@ -105,6 +137,20 @@
     editorMode = null;
     editingId = null;
     deleteConfirmId = null;
+    await window.CannedStorage.saveUIState(uiState);
+    render();
+  }
+
+  async function toggleDarkMode() {
+    uiState.darkMode = !uiState.darkMode;
+    await window.CannedStorage.saveUIState(uiState);
+    render();
+  }
+
+  async function cycleDock() {
+    const order = ['right', 'left', 'bottom', 'float'];
+    const idx = order.indexOf(uiState.dockPosition || 'right');
+    uiState.dockPosition = order[(idx + 1) % order.length];
     await window.CannedStorage.saveUIState(uiState);
     render();
   }
@@ -462,6 +508,13 @@
     if (!panelEl) return;
     const header = panelEl.querySelector('.canned-header');
     if (!header) return;
+
+    // Dragging only available in float mode
+    const dock = uiState.dockPosition || 'right';
+    if (dock !== 'float') {
+      header.style.cursor = 'default';
+      return;
+    }
 
     header.addEventListener('mousedown', (e) => {
       // Don't drag if clicking a button

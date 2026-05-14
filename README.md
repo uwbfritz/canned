@@ -1,10 +1,14 @@
-# Canned Messages — Chrome Extension
+# IT Response Messages — Chrome Extension
 
-A lightweight Chrome/Chromium extension for creating, managing, and quickly inserting canned messages into any text field on the web.
+A lightweight Chrome/Chromium extension for creating, managing, and quickly inserting canned IT response messages into any text field on the web.
+
+**Author:** Bill Fritz (bfritz@uw.edu)
 
 ## Features
 
-- **Floating panel** — always-available UI on every page, draggable and collapsible
+- **Floating panel** — always-available UI on every page, draggable (when floating) and collapsible
+- **Dockable** — dock the panel to the right edge, left edge, bottom, or let it float freely
+- **Dark mode** — toggle between light and dark themes; preference is persisted
 - **CRUD** — create, edit, duplicate, and delete canned messages
 - **Search & sort** — filter by title, body, or category; sort alphabetically or by recent
 - **Copy to clipboard** — one-click copy with visual feedback
@@ -48,6 +52,8 @@ canned/
 ## Usage
 
 - **Toggle panel**: Click the extension icon in the toolbar, or use the collapse/expand button on the panel header.
+- **Dock the panel**: Click the dock button (⊢/⊣/⊥/❏) in the header to cycle through: right → left → bottom → float.
+- **Dark mode**: Click the 🌙/☀ button in the header to toggle dark mode.
 - **Add a message**: Expand the panel → click "+ Add Message" → fill in title, body, and optional category → click "Save".
 - **Edit a message**: Click "Edit" on a message card → modify fields → click "Save".
 - **Delete a message**: Click "Del" → confirm in the confirmation bar.
@@ -75,7 +81,14 @@ canned/
 - [ ] Hover highlights `<textarea>`, `<input>`, and `contenteditable` elements
 - [ ] Click a highlighted field — message text is inserted
 - [ ] Press Esc during targeting mode — mode cancels cleanly
-- [ ] Drag the panel — new position persists after page reload
+- [ ] Dock right — panel snaps to right viewport edge, full height
+- [ ] Dock left — panel snaps to left viewport edge
+- [ ] Dock bottom — panel snaps to bottom, full width
+- [ ] Float mode — panel is freely draggable
+- [ ] Dock position persists after page reload
+- [ ] Dark mode toggle switches theme
+- [ ] Dark mode preference persists after page reload
+- [ ] Drag the panel (float mode) — new position persists after page reload
 - [ ] Collapse state persists after page reload
 - [ ] Click extension toolbar icon — toggles panel visibility
 - [ ] Test on multiple sites (Gmail compose, GitHub issue, Google search, etc.)
@@ -96,7 +109,9 @@ canned/
   ],
   "uiState": {
     "collapsed": true,
-    "position": { "x": -1, "y": 100 }
+    "position": { "x": -1, "y": 100 },
+    "dockPosition": "right",
+    "darkMode": false
   }
 }
 ```

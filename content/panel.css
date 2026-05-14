@@ -1,4 +1,4 @@
-/* ===== Canned Messages Panel — all styles scoped inside Shadow DOM ===== */
+/* ===== IT Response Messages Panel — all styles scoped inside Shadow DOM ===== */
 
 :host {
   all: initial;
@@ -465,3 +465,248 @@
 
 /* ---------- Targeting-mode field highlight (injected into page, not shadow) ---------- */
 /* These styles are applied via JS directly on page elements */
+
+/* ========== DOCK POSITIONS ========== */
+
+/* --- Dock Right --- */
+.canned-panel.dock-right {
+  right: 0;
+  top: 0;
+  left: auto;
+  bottom: auto;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+}
+
+.canned-panel.dock-right.collapsed {
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 10px 0 0 10px;
+}
+
+/* --- Dock Left --- */
+.canned-panel.dock-left {
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+}
+
+.canned-panel.dock-left.collapsed {
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0 10px 10px 0;
+}
+
+/* --- Dock Bottom --- */
+.canned-panel.dock-bottom {
+  bottom: 0;
+  left: 0;
+  top: auto;
+  right: auto;
+  width: 100%;
+  max-height: 50vh;
+  border-radius: 0;
+}
+
+.canned-panel.dock-bottom.collapsed {
+  width: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px 10px 0 0;
+}
+
+.canned-panel.dock-bottom .canned-body {
+  max-height: calc(50vh - 44px);
+}
+
+/* ========== DARK MODE ========== */
+
+.canned-panel.dark {
+  background: #1e1e2e;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  color: #cdd6f4;
+}
+
+.canned-panel.dark .canned-header {
+  background: #313244;
+}
+
+.canned-panel.dark .canned-search {
+  background: #313244;
+  border-color: #45475a;
+  color: #cdd6f4;
+}
+
+.canned-panel.dark .canned-search:focus {
+  border-color: #89b4fa;
+  background: #1e1e2e;
+}
+
+.canned-panel.dark .canned-search::placeholder {
+  color: #6c7086;
+}
+
+.canned-panel.dark .canned-sort-btn {
+  background: #313244;
+  border-color: #45475a;
+  color: #a6adc8;
+}
+
+.canned-panel.dark .canned-sort-btn:hover {
+  background: #45475a;
+  border-color: #89b4fa;
+  color: #89b4fa;
+}
+
+.canned-panel.dark .canned-add-btn {
+  background: #313244;
+  border-color: #45475a;
+  color: #89b4fa;
+}
+
+.canned-panel.dark .canned-add-btn:hover {
+  background: #45475a;
+  border-color: #89b4fa;
+}
+
+.canned-panel.dark .canned-card {
+  background: #313244;
+  border-color: #45475a;
+}
+
+.canned-panel.dark .canned-card:hover {
+  border-color: #89b4fa;
+  box-shadow: 0 1px 4px rgba(137, 180, 250, 0.1);
+}
+
+.canned-panel.dark .canned-card-title {
+  color: #cdd6f4;
+}
+
+.canned-panel.dark .canned-card-category {
+  background: #45475a;
+  color: #89b4fa;
+}
+
+.canned-panel.dark .canned-card-body {
+  color: #a6adc8;
+}
+
+.canned-panel.dark .canned-card-btn {
+  background: #1e1e2e;
+  border-color: #45475a;
+  color: #bac2de;
+}
+
+.canned-panel.dark .canned-card-btn:hover {
+  background: #45475a;
+  border-color: #89b4fa;
+  color: #89b4fa;
+}
+
+.canned-panel.dark .canned-card-btn.primary {
+  background: #89b4fa;
+  border-color: #89b4fa;
+  color: #1e1e2e;
+}
+
+.canned-panel.dark .canned-card-btn.primary:hover {
+  background: #74c7ec;
+}
+
+.canned-panel.dark .canned-card-btn.danger:hover {
+  background: #45475a;
+  border-color: #f38ba8;
+  color: #f38ba8;
+}
+
+.canned-panel.dark .canned-card-btn.copied {
+  background: #a6e3a1;
+  border-color: #a6e3a1;
+  color: #1e1e2e;
+}
+
+.canned-panel.dark .canned-empty {
+  color: #6c7086;
+}
+
+.canned-panel.dark .canned-editor {
+  background: #313244;
+  border-top-color: #45475a;
+}
+
+.canned-panel.dark .canned-editor-title {
+  color: #cdd6f4;
+}
+
+.canned-panel.dark .canned-editor label {
+  color: #a6adc8;
+}
+
+.canned-panel.dark .canned-editor input,
+.canned-panel.dark .canned-editor textarea {
+  background: #1e1e2e;
+  border-color: #45475a;
+  color: #cdd6f4;
+}
+
+.canned-panel.dark .canned-editor input:focus,
+.canned-panel.dark .canned-editor textarea:focus {
+  border-color: #89b4fa;
+}
+
+.canned-panel.dark .canned-editor-btn.save {
+  background: #89b4fa;
+  color: #1e1e2e;
+}
+
+.canned-panel.dark .canned-editor-btn.save:hover {
+  background: #74c7ec;
+}
+
+.canned-panel.dark .canned-editor-btn.cancel {
+  background: #45475a;
+  color: #a6adc8;
+}
+
+.canned-panel.dark .canned-editor-btn.cancel:hover {
+  background: #585b70;
+}
+
+.canned-panel.dark .canned-confirm {
+  background: #45475a;
+  border-top-color: #f38ba8;
+}
+
+.canned-panel.dark .canned-confirm-text {
+  color: #f38ba8;
+}
+
+.canned-panel.dark .canned-confirm-btn.yes {
+  background: #f38ba8;
+  color: #1e1e2e;
+}
+
+.canned-panel.dark .canned-confirm-btn.yes:hover {
+  background: #eba0ac;
+}
+
+.canned-panel.dark .canned-confirm-btn.no {
+  background: #585b70;
+  color: #a6adc8;
+}
+
+.canned-panel.dark .canned-confirm-btn.no:hover {
+  background: #6c7086;
+}
+
+.canned-panel.dark .canned-list::-webkit-scrollbar-thumb {
+  background: #585b70;
+}

@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Canned Messages",
-  "version": "1.0.0",
-  "description": "Create, manage, and quickly insert canned messages into any text field.",
+  "name": "IT Response Messages",
+  "version": "1.1.0",
+  "description": "Create, manage, and quickly insert canned IT response messages into any text field.",
+  "author": "Bill Fritz <bfritz@uw.edu>",
   "permissions": [
     "storage",
     "activeTab",
@@ -31,7 +32,7 @@
     }
   ],
   "action": {
-    "default_title": "Toggle Canned Messages"
+    "default_title": "Toggle IT Response Messages"
   },
   "icons": {
     "16": "icons/icon16.png",
