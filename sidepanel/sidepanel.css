@@ -9,16 +9,16 @@
   --text: #1e293b;
   --text-secondary: #64748b;
   --text-muted: #9ca3af;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-light: #eef2ff;
-  --accent-border: #c7d2fe;
-  --accent-text: #6366f1;
+  --accent: #4b2e83;
+  --accent-hover: #3b2470;
+  --accent-light: #f0edf7;
+  --accent-border: #b7a57a;
+  --accent-text: #4b2e83;
   --danger: #dc2626;
   --danger-bg: #fef2f2;
   --danger-border: #fecaca;
   --success: #10b981;
-  --card-hover-shadow: rgba(79, 70, 229, 0.08);
+  --card-hover-shadow: rgba(75, 46, 131, 0.08);
 }
 
 * {
@@ -161,8 +161,8 @@ body {
 }
 
 .sp-add-btn:hover {
-  background: #e0e7ff;
-  border-color: #818cf8;
+  background: #e3ddf0;
+  border-color: #b7a57a;
 }
 
 .sp-io-row {
@@ -320,7 +320,7 @@ body.dark .sp-toast {
 
 .sp-card-btn:hover {
   background: var(--accent-light);
-  border-color: #818cf8;
+  border-color: #b7a57a;
   color: var(--accent-hover);
 }
 
